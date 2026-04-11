@@ -1,0 +1,3 @@
+# Ignore generated run outputs (large JSON files)
+runs/
+training_data.csv
