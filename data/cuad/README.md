@@ -91,7 +91,10 @@ Each contract has one QA per category. Categories cover:
 ## Usage for Cost Model Data Collection
 
 For running Palimpzest ConvertOp / FilterOp queries, each contract maps to one document:
-- **document text** → `paragraphs[0]["context"]`
-- **quality ground truth** → `paragraphs[0]["qas"]` answers (used by `CUADDataset` in `abacus-research/cuad_data_loader.py`)
+
+- **document text** → `paragraphs[0]["context"]` — the full plain-text contract body
+- **question** → `qas[*]["question"]` — always in the form `'Highlight the parts (if any) of this contract related to "<Category>" that should be reviewed by a lawyer.'`, one question per clause category
+- **quality ground truth** → `qas[*]["answers"]` — verbatim text spans extracted from the contract with their character offsets; empty list when the clause is absent. Used by `CUADDataset` in `abacus-research/cuad_data_loader.py` to score model output.
+- **answerability label** → `qas[*]["is_impossible"]` — `True` when the clause category does not appear in the contract (~70% in test, ~50% in train); useful for FilterOp selectivity experiments
 
 Use `test.json` for query execution (held-out) and `train_separate_questions.json` as the validation set for quality scoring.
