@@ -5,19 +5,20 @@ Reads the entries produced by sample.py, then for each
 (entry, physical_op_type, model) combination instantiates the operator,
 calls it, scores quality inline, and appends the result to a JSONL file.
 
-CONFIGURATION
--------------
-Edit the constants under "── CONFIGURATION ──" to control which operators,
-models, and output location to use. No CLI.
+USAGE
+-----
+  python collect.py
+  python collect.py --entries entries.json --ops LLMConvertBonded LLMFilter --models gpt-4o-mini gpt-4.1-nano --output-dir runs/
 
 OUTPUT
 ------
-  data_collection_v2/runs/{physical_op_type}__{model_name}.jsonl
+  {output_dir}/{physical_op_type}__{model_name}.jsonl
   One JSON object per line; each line is one RecordOpStats + metadata + quality.
   Files are append-only; already-processed (qas_id, document) pairs are
   skipped on re-run.
 """
 
+import argparse
 import json
 import sys
 import traceback
@@ -44,25 +45,18 @@ MODEL_REGISTRY: dict[str, Model] = {
 }
 from quality import score_convert, score_filter
 
-# ── CONFIGURATION ──────────────────────────────────────────────────────────────
+# ── DEFAULTS ───────────────────────────────────────────────────────────────────
 
-# Input file produced by sample.py
-ENTRIES_FILE = Path(__file__).parent / "entries.json"
-
-# Physical operators to run. Options: "LLMConvertBonded", "LLMFilter"
-PHYSICAL_OP_TYPES = ["LLMConvertBonded", "LLMFilter"]
-
-# Models to run. Must be keys in MODEL_REGISTRY (see config.py).
-MODELS = ["gpt-4o-mini", "gpt-4.1-nano"]
-
-# Output directory (created automatically)
-OUTPUT_DIR = Path(__file__).parent / "runs"
+DEFAULT_ENTRIES_FILE  = Path(__file__).parent / "entries.json"
+DEFAULT_PHYSICAL_OPS  = ["LLMConvertBonded", "LLMFilter"]
+DEFAULT_MODELS        = ["gpt-4o-mini", "gpt-4.1-nano"]
+DEFAULT_OUTPUT_DIR    = Path(__file__).parent / "runs"
 
 
 # ── OUTPUT HELPERS ─────────────────────────────────────────────────────────────
 
-def _output_path(physical_op_type: str, model_name: str) -> Path:
-    return OUTPUT_DIR / f"{physical_op_type}__{model_name}.jsonl"
+def _output_path(output_dir: Path, physical_op_type: str, model_name: str) -> Path:
+    return output_dir / f"{physical_op_type}__{model_name}.jsonl"
 
 
 def _load_processed(path: Path) -> set[tuple[str, str]]:
@@ -170,20 +164,59 @@ _RUN_FN = {
 
 # ── MAIN ───────────────────────────────────────────────────────────────────────
 
+def parse_args() -> argparse.Namespace:
+    p = argparse.ArgumentParser(description="Execute physical operators on sampled entries.")
+    p.add_argument(
+        "--entries",
+        type=Path,
+        default=DEFAULT_ENTRIES_FILE,
+        help=f"entries.json produced by sample.py (default: {DEFAULT_ENTRIES_FILE})",
+    )
+    p.add_argument(
+        "--ops",
+        nargs="+",
+        choices=list(_RUN_FN),
+        default=DEFAULT_PHYSICAL_OPS,
+        metavar="OP",
+        help=f"physical operators to run (default: {DEFAULT_PHYSICAL_OPS})",
+    )
+    p.add_argument(
+        "--models",
+        nargs="+",
+        choices=list(MODEL_REGISTRY),
+        default=DEFAULT_MODELS,
+        metavar="MODEL",
+        help=f"models to run (default: {DEFAULT_MODELS})",
+    )
+    p.add_argument(
+        "--output-dir",
+        type=Path,
+        default=DEFAULT_OUTPUT_DIR,
+        help=f"directory for output JSONL files (default: {DEFAULT_OUTPUT_DIR})",
+    )
+    return p.parse_args()
+
+
 def main() -> None:
-    with open(ENTRIES_FILE) as f:
+    args = parse_args()
+    entries_file  = args.entries
+    physical_ops  = args.ops
+    models        = args.models
+    output_dir    = args.output_dir
+
+    with open(entries_file) as f:
         entries = json.load(f)
-    print(f"Loaded {len(entries)} entries from {ENTRIES_FILE}")
+    print(f"Loaded {len(entries)} entries from {entries_file}")
 
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    output_dir.mkdir(parents=True, exist_ok=True)
 
-    total_calls = len(entries) * len(PHYSICAL_OP_TYPES) * len(MODELS)
-    print(f"Total API calls: {total_calls}  ({len(entries)} entries × {len(PHYSICAL_OP_TYPES)} ops × {len(MODELS)} models)\n")
+    total_calls = len(entries) * len(physical_ops) * len(models)
+    print(f"Total API calls: {total_calls}  ({len(entries)} entries × {len(physical_ops)} ops × {len(models)} models)\n")
 
-    for physical_op_type in PHYSICAL_OP_TYPES:
+    for physical_op_type in physical_ops:
         run_fn = _RUN_FN[physical_op_type]
-        for model_name in MODELS:
-            out_path = _output_path(physical_op_type, model_name)
+        for model_name in models:
+            out_path = _output_path(output_dir, physical_op_type, model_name)
             processed = _load_processed(out_path)
             skipped = sum(
                 1 for e in entries if (e["qas_id"], e["document"]) in processed
