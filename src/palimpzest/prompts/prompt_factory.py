@@ -34,6 +34,8 @@ from palimpzest.prompts.aggregate_prompts import (
 from palimpzest.prompts.convert_prompts import (
     MAP_BASE_SYSTEM_PROMPT,
     MAP_BASE_USER_PROMPT,
+    MAP_CASCADE_BASE_SYSTEM_PROMPT,
+    MAP_CASCADE_BASE_USER_PROMPT,
     MAP_NO_REASONING_BASE_SYSTEM_PROMPT,
     MAP_NO_REASONING_BASE_USER_PROMPT,
 )
@@ -52,6 +54,8 @@ from palimpzest.prompts.critique_and_refine_prompts import (
 from palimpzest.prompts.filter_prompts import (
     FILTER_BASE_SYSTEM_PROMPT,
     FILTER_BASE_USER_PROMPT,
+    FILTER_CASCADE_BASE_SYSTEM_PROMPT,
+    FILTER_CASCADE_BASE_USER_PROMPT,
     FILTER_NO_REASONING_BASE_SYSTEM_PROMPT,
     FILTER_NO_REASONING_BASE_USER_PROMPT,
 )
@@ -178,6 +182,7 @@ class PromptFactory:
         # filter system prompts
         PromptStrategy.FILTER: FILTER_BASE_SYSTEM_PROMPT,
         PromptStrategy.FILTER_NO_REASONING: FILTER_NO_REASONING_BASE_SYSTEM_PROMPT,
+        PromptStrategy.FILTER_CASCADE: FILTER_CASCADE_BASE_SYSTEM_PROMPT,
         PromptStrategy.FILTER_CRITIC: None,
         PromptStrategy.FILTER_REFINE: None,
         PromptStrategy.FILTER_MOA_PROPOSER: FILTER_MOA_PROPOSER_BASE_SYSTEM_PROMPT,
@@ -192,6 +197,7 @@ class PromptFactory:
         # map system prompts
         PromptStrategy.MAP: MAP_BASE_SYSTEM_PROMPT,
         PromptStrategy.MAP_NO_REASONING: MAP_NO_REASONING_BASE_SYSTEM_PROMPT,
+        PromptStrategy.MAP_CASCADE: MAP_CASCADE_BASE_SYSTEM_PROMPT,
         PromptStrategy.MAP_CRITIC: None,
         PromptStrategy.MAP_REFINE: None,
         PromptStrategy.MAP_MOA_PROPOSER: MAP_MOA_PROPOSER_BASE_SYSTEM_PROMPT,
@@ -207,6 +213,7 @@ class PromptFactory:
         # filter user prompts
         PromptStrategy.FILTER: FILTER_BASE_USER_PROMPT,
         PromptStrategy.FILTER_NO_REASONING: FILTER_NO_REASONING_BASE_USER_PROMPT,
+        PromptStrategy.FILTER_CASCADE: FILTER_CASCADE_BASE_USER_PROMPT,
         PromptStrategy.FILTER_CRITIC: BASE_CRITIQUE_PROMPT,
         PromptStrategy.FILTER_REFINE: BASE_REFINEMENT_PROMPT,
         PromptStrategy.FILTER_MOA_PROPOSER: FILTER_MOA_PROPOSER_BASE_USER_PROMPT,
@@ -221,6 +228,7 @@ class PromptFactory:
         # map user prompts
         PromptStrategy.MAP: MAP_BASE_USER_PROMPT,
         PromptStrategy.MAP_NO_REASONING: MAP_NO_REASONING_BASE_USER_PROMPT,
+        PromptStrategy.MAP_CASCADE: MAP_CASCADE_BASE_USER_PROMPT,
         PromptStrategy.MAP_CRITIC: BASE_CRITIQUE_PROMPT,
         PromptStrategy.MAP_REFINE: BASE_REFINEMENT_PROMPT,
         PromptStrategy.MAP_MOA_PROPOSER: MAP_MOA_PROPOSER_BASE_USER_PROMPT,

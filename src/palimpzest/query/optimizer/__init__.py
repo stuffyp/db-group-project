@@ -6,6 +6,9 @@ from palimpzest.query.optimizer.rules import (
     BasicSubstitutionRule as _BasicSubstitutionRule,
 )
 from palimpzest.query.optimizer.rules import (
+    CascadeRule as _CascadeRule,
+)
+from palimpzest.query.optimizer.rules import (
     CritiqueAndRefineRule as _CritiqueAndRefineRule,
 )
 from palimpzest.query.optimizer.rules import (
@@ -54,6 +57,9 @@ from palimpzest.query.optimizer.rules import (
     SplitRule as _SplitRule,
 )
 from palimpzest.query.optimizer.rules import (
+    StemRule as _StemRule,
+)
+from palimpzest.query.optimizer.rules import (
     TopKRule as _TopKRule,
 )
 from palimpzest.query.optimizer.rules import (
@@ -64,6 +70,7 @@ ALL_RULES = [
     _AddContextsBeforeComputeRule,
     _AggregateRule,
     _BasicSubstitutionRule,
+    _CascadeRule,
     _CritiqueAndRefineRule,
     _EmbeddingJoinRule,
     _ImplementationRule,
@@ -80,6 +87,7 @@ ALL_RULES = [
     _TopKRule,
     _Rule,
     _SemanticAggregateRule,
+    _StemRule,
     _SplitRule,
     _TransformationRule,
 ]
