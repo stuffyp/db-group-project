@@ -31,6 +31,8 @@ from palimpzest.constants import PromptStrategy
 from palimpzest.core.elements.records import DataRecord
 from palimpzest.query.operators.convert import LLMConvertBonded
 from palimpzest.query.operators.filter import LLMFilter
+from palimpzest.query.operators.cascade import CascadeConvertBonded, CascadeFilter
+from palimpzest.query.operators.stem import StemmedConvertBonded, StemmedFilter
 
 from palimpzest.constants import Model
 
@@ -155,12 +157,78 @@ def run_filter(entry: dict, model_name: str) -> list[dict]:
         rows.append(row)
     return rows
 
+def make_run_convert(op_type: type) -> function[[dict, str], list[dict]]:
+    def run_convert(entry: dict, model_name: str) -> list[dict]:
+        model = MODEL_REGISTRY[model_name]
+        output_schema = make_convert_output_schema(entry["question"])
+
+        op = op_type(
+            input_schema=DocumentInput,
+            output_schema=output_schema,
+            model=model,
+            prompt_strategy=PromptStrategy.MAP,
+            logical_op_id=f"convert_{entry['qas_id']}",
+        )
+
+        record = DataRecord(
+            data_item=DocumentInput(title=entry["title"], text=entry["text"]),
+            source_indices=[0],
+        )
+        result_set = op(record)
+
+        metadata = _build_metadata(entry, op_type.__name__, model_name)
+        rows = []
+        for stats in result_set.record_op_stats:
+            row = {**stats.model_dump(mode="json"), **metadata}
+            row["quality"] = score_convert(
+                answer=row.get("answer"),
+                answers=entry["answers"],
+                is_impossible=entry["is_impossible"],
+            )
+            rows.append(row)
+        return rows
+    return run_convert
+
+def make_run_filter(op_type: type) -> function[[dict, str], list[dict]]:
+    def run_filter(entry: dict, model_name: str) -> list[dict]:
+        model = MODEL_REGISTRY[model_name]
+        filter_obj = make_filter(entry["question"])
+
+        op = op_type(
+            input_schema=DocumentInput,
+            output_schema=DocumentInput,
+            filter=filter_obj,
+            model=model,
+            prompt_strategy=PromptStrategy.FILTER,
+            logical_op_id=f"filter_{entry['qas_id']}",
+        )
+
+        record = DataRecord(
+            data_item=DocumentInput(title=entry["title"], text=entry["text"]),
+            source_indices=[0],
+        )
+        result_set = op(record)
+
+        metadata = _build_metadata(entry, op_type.__name__, model_name)
+        rows = []
+        for stats in result_set.record_op_stats:
+            row = {**stats.model_dump(mode="json"), **metadata}
+            row["quality"] = score_filter(
+                passed_operator=row.get("passed_operator"),
+                is_impossible=entry["is_impossible"],
+            )
+            rows.append(row)
+        return rows
+    return run_filter
 
 _RUN_FN = {
-    "LLMConvertBonded": run_convert,
-    "LLMFilter":        run_filter,
+    "LLMConvertBonded":     run_convert,
+    "LLMFilter":            run_filter,
+    "StemmedConvertBonded": make_run_convert(StemmedConvertBonded),
+    "CascadeConvertBonded": make_run_convert(CascadeConvertBonded),
+    "StemmedFilter":        make_run_filter(StemmedFilter),
+    "CascadeFilter":        make_run_filter(CascadeFilter),
 }
-
 
 # ── MAIN ───────────────────────────────────────────────────────────────────────
 
