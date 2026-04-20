@@ -3,7 +3,7 @@ import os
 from copy import deepcopy
 from itertools import combinations, product
 
-from palimpzest.constants import AggFunc, Model, PromptStrategy
+from palimpzest.constants import AggFunc, Cardinality, Model, PromptStrategy
 from palimpzest.core.data.context_manager import ContextManager
 from palimpzest.core.lib.schemas import (
     AUDIO_FIELD_TYPES,
@@ -22,6 +22,7 @@ from palimpzest.query.operators.aggregate import (
     SumAggregateOp,
 )
 from palimpzest.query.operators.compute import SmolAgentsCompute
+from palimpzest.query.operators.cascade import CascadeConvertBonded, CascadeFilter
 from palimpzest.query.operators.convert import LLMConvertBonded, NonLLMConvert
 from palimpzest.query.operators.critique_and_refine import CritiqueAndRefineConvert, CritiqueAndRefineFilter
 from palimpzest.query.operators.distinct import DistinctOp
@@ -52,6 +53,7 @@ from palimpzest.query.operators.search import (
     SmolAgentsSearch,  # SmolAgentsCustomManagedSearch,  # SmolAgentsManagedSearch
 )
 from palimpzest.query.operators.split import SplitConvert, SplitFilter
+from palimpzest.query.operators.stem import StemmedConvertBonded, StemmedFilter
 from palimpzest.query.operators.topk import TopKOp
 from palimpzest.query.optimizer.primitives import Expression, Group, LogicalExpression, PhysicalExpression
 from palimpzest.utils.model_helpers import use_reasoning_prompt
@@ -650,6 +652,102 @@ class LLMConvertBondedRule(ImplementationRule):
             )
 
         return cls._perform_substitution(logical_expression, LLMConvertBonded, runtime_kwargs, variable_op_kwargs)
+
+
+class StemRule(ImplementationRule):
+    """
+    Implementation rule for text-only operators that stem text before sending it to an LLM.
+    """
+
+    @classmethod
+    def matches_pattern(cls, logical_expression: LogicalExpression) -> bool:
+        logical_op = logical_expression.operator
+        is_map_match = isinstance(logical_op, ConvertScan) and cls._is_text_only_operation(logical_expression) and logical_op.udf is None
+        is_filter_match = isinstance(logical_op, FilteredScan) and cls._is_text_only_operation(logical_expression) and logical_op.filter.filter_fn is None
+        logger.debug(f"StemRule matches_pattern: {is_map_match or is_filter_match} for {logical_expression}")
+        return is_map_match or is_filter_match
+
+    @classmethod
+    def substitute(cls, logical_expression: LogicalExpression, **runtime_kwargs) -> set[PhysicalExpression]:
+        logger.debug(f"Substituting StemRule for {logical_expression}")
+        phys_op_cls = StemmedConvertBonded if isinstance(logical_expression.operator, ConvertScan) else StemmedFilter
+
+        if phys_op_cls is StemmedConvertBonded:
+            reasoning_prompt_strategy = use_reasoning_prompt(runtime_kwargs["reasoning_effort"])
+            prompt_strategy = PromptStrategy.MAP if reasoning_prompt_strategy else PromptStrategy.MAP_NO_REASONING
+        else:
+            reasoning_prompt_strategy = use_reasoning_prompt(runtime_kwargs["reasoning_effort"])
+            prompt_strategy = PromptStrategy.FILTER if reasoning_prompt_strategy else PromptStrategy.FILTER_NO_REASONING
+
+        models = [model for model in runtime_kwargs["available_models"] if cls._model_matches_input(model, logical_expression)]
+        variable_op_kwargs = [
+            {
+                "model": model,
+                "prompt_strategy": prompt_strategy,
+                "reasoning_effort": runtime_kwargs["reasoning_effort"],
+            }
+            for model in models
+        ]
+
+        return cls._perform_substitution(logical_expression, phys_op_cls, runtime_kwargs, variable_op_kwargs)
+
+
+class CascadeRule(ImplementationRule):
+    """
+    Implementation rule for two-stage text-only LLM cascades.
+    """
+
+    confidence_thresholds = [0.8]
+
+    @classmethod
+    def matches_pattern(cls, logical_expression: LogicalExpression) -> bool:
+        logical_op = logical_expression.operator
+        is_map_match = (
+            isinstance(logical_op, ConvertScan)
+            and logical_op.cardinality == Cardinality.ONE_TO_ONE
+            and cls._is_text_only_operation(logical_expression)
+            and logical_op.udf is None
+        )
+        is_filter_match = isinstance(logical_op, FilteredScan) and cls._is_text_only_operation(logical_expression) and logical_op.filter.filter_fn is None
+        logger.debug(f"CascadeRule matches_pattern: {is_map_match or is_filter_match} for {logical_expression}")
+        return is_map_match or is_filter_match
+
+    @classmethod
+    def _model_unit_cost(cls, model: Model) -> float:
+        return model.get_usd_per_input_token() + model.get_usd_per_output_token()
+
+    @classmethod
+    def substitute(cls, logical_expression: LogicalExpression, **runtime_kwargs) -> set[PhysicalExpression]:
+        logger.debug(f"Substituting CascadeRule for {logical_expression}")
+        phys_op_cls = CascadeConvertBonded if isinstance(logical_expression.operator, ConvertScan) else CascadeFilter
+        models = [model for model in runtime_kwargs["available_models"] if cls._model_matches_input(model, logical_expression)]
+        models = sorted(models, key=lambda model: (cls._model_unit_cost(model), model.get_overall_score(), model.value))
+
+        if phys_op_cls is CascadeConvertBonded:
+            reasoning_prompt_strategy = use_reasoning_prompt(runtime_kwargs["reasoning_effort"])
+            prompt_strategy = PromptStrategy.MAP if reasoning_prompt_strategy else PromptStrategy.MAP_NO_REASONING
+        else:
+            reasoning_prompt_strategy = use_reasoning_prompt(runtime_kwargs["reasoning_effort"])
+            prompt_strategy = PromptStrategy.FILTER if reasoning_prompt_strategy else PromptStrategy.FILTER_NO_REASONING
+
+        variable_op_kwargs = []
+        for small_idx, small_model in enumerate(models):
+            for large_model in models[small_idx + 1 :]:
+                if large_model.get_overall_score() <= small_model.get_overall_score():
+                    continue
+
+                for confidence_threshold in cls.confidence_thresholds:
+                    variable_op_kwargs.append(
+                        {
+                            "small_model": small_model,
+                            "model": large_model,
+                            "prompt_strategy": prompt_strategy,
+                            "confidence_threshold": confidence_threshold,
+                            "reasoning_effort": runtime_kwargs["reasoning_effort"],
+                        }
+                    )
+
+        return cls._perform_substitution(logical_expression, phys_op_cls, runtime_kwargs, variable_op_kwargs)
 
 
 class RAGRule(ImplementationRule):

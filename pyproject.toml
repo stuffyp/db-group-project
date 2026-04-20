@@ -19,6 +19,7 @@ dependencies = [
     "gradio>=5.26.0",
     "litellm>=1.81.11, <1.82.7",
     "numpy==2.0.2",
+    "nltk>=3.9.1",
     "openai>=1.0",
     "pandas>=2.1.1",
     "pytest>=8.2.2",

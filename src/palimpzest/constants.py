@@ -22,6 +22,7 @@ class PromptStrategy(str, Enum):
     # filter prompt strategies
     FILTER = "filter"
     FILTER_NO_REASONING = "filter-no-reasoning"
+    FILTER_CASCADE = "filter-cascade"
     FILTER_CRITIC = "filter-critic"
     FILTER_REFINE = "filter-refine"
     FILTER_MOA_PROPOSER = "filter-mixture-of-agents-proposer"
@@ -36,6 +37,7 @@ class PromptStrategy(str, Enum):
     # map prompt strategies
     MAP = "map"
     MAP_NO_REASONING = "map-no-reasoning"
+    MAP_CASCADE = "map-cascade"
     MAP_CRITIC = "map-critic"
     MAP_REFINE = "map-refine"
     MAP_MOA_PROPOSER = "map-mixture-of-agents-proposer"

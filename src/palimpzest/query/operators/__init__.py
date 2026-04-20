@@ -1,3 +1,5 @@
+from palimpzest.query.operators.cascade import CascadeConvertBonded as _CascadeConvertBonded
+from palimpzest.query.operators.cascade import CascadeFilter as _CascadeFilter
 from palimpzest.query.operators.aggregate import AggregateOp as _AggregateOp
 from palimpzest.query.operators.aggregate import ApplyGroupByOp as _ApplyGroupByOp
 from palimpzest.query.operators.aggregate import AverageAggregateOp as _AverageAggregateOp
@@ -63,6 +65,8 @@ from palimpzest.query.operators.scan import MarshalAndScanDataOp as _MarshalAndS
 from palimpzest.query.operators.scan import ScanPhysicalOp as _ScanPhysicalOp
 from palimpzest.query.operators.split import SplitConvert as _SplitConvert
 from palimpzest.query.operators.split import SplitFilter as _SplitFilter
+from palimpzest.query.operators.stem import StemmedConvertBonded as _StemmedConvertBonded
+from palimpzest.query.operators.stem import StemmedFilter as _StemmedFilter
 from palimpzest.query.operators.topk import TopKOp as _TopKOp
 
 LOGICAL_OPERATORS = [
@@ -82,6 +86,8 @@ LOGICAL_OPERATORS = [
 PHYSICAL_OPERATORS = (
     # aggregate
     [_AggregateOp, _ApplyGroupByOp, _AverageAggregateOp, _CountAggregateOp, _MaxAggregateOp, _MinAggregateOp, _SemanticAggregate, _SumAggregateOp]
+    # cascade
+    + [_CascadeConvertBonded, _CascadeFilter]
     # convert
     + [_ConvertOp, _NonLLMConvert, _LLMConvert, _LLMConvertBonded]
     # critique and refine
@@ -108,6 +114,8 @@ PHYSICAL_OPERATORS = (
     + [_TopKOp]
     # split
     + [_SplitConvert, _SplitFilter]
+    # stemmed
+    + [_StemmedConvertBonded, _StemmedFilter]
 )
 
 __all__ = [
