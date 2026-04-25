@@ -100,9 +100,16 @@ class CascadeConvertBonded(_CascadeMixin, LLMConvertBonded):
         return self._combine_naive_cost_estimates(cheap_estimates, expensive_estimates)
 
     def _parse_cascade_answer(self, completion_text: str) -> dict[str, list]:
+        # MAP_CASCADE returns a single JSON dict; each field maps to either a scalar
+        # (one output record) or a list (one output record per element). The framework's
+        # _create_data_records_from_field_answers iterates field_answers[field][idx],
+        # so we must always hand it a list — wrap scalars, pass lists through.
         answer = get_json_from_answer(completion_text, self.small_model, Cardinality.ONE_TO_ONE)
         confidence = answer.pop("confidence", 0.0)
-        parsed_answer = {field_name: [field_value] for field_name, field_value in answer.items()}
+        parsed_answer = {
+            field_name: field_value if isinstance(field_value, list) else [field_value]
+            for field_name, field_value in answer.items()
+        }
         parsed_answer["_confidence"] = confidence
         return parsed_answer
 
