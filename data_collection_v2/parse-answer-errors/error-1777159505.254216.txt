@@ -1,0 +1,13 @@
+openai/gpt-4.1-2025-04-14
+#####
+PromptStrategy.MAP
+#####
+The question asks why Feynman decided to accept all offers from the Institute of Advanced Study. According to the text, Feynman actually rejected the Institute's offer because there were no teaching duties, and he valued teaching and interaction with students. The text does not state that he accepted all offers from the Institute of Advanced Study; in fact, it says he declined them and instead accepted an offer from Caltech. Therefore, the document does not provide an answer to the question as stated.
+
+ANSWER:
+None
+---
+#####
+{'answer': FieldInfo(annotation=Union[str, NoneType], required=False, default=None, description='Answer the following question with the provided document if possible (respond with only the answer, no preamble), otherwise respond with None type: Why did Feynman decide to accept all offers from the Institute of Advanced Study?')}
+#####
+Expecting value: line 1 column 1 (char 0)

@@ -36,7 +36,7 @@ def make_answer_schema(question: str) -> type[BaseModel]:
     """
     return create_model(
         "AnswerOutput",
-        answer=(str | None, Field(default=None, description=f"The answer of the following question if possible: {question}")),
+        answer=(str | None, Field(default=None, description=f"Answer the following question with the provided document if possible (respond with only the answer, no preamble), otherwise respond with None type: {question}")),
     )
 
 
@@ -61,6 +61,6 @@ def make_filter(question: str) -> Filter:
     """
     return Filter(
         filter_condition=(
-            f"Is it possible to answer the following question given the document: {question}"
+            f"It is possible to answer the following question with the provided document: {question}"
         )
     )

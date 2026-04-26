@@ -1,0 +1,13 @@
+openai/gpt-4.1-mini-2025-04-14
+#####
+PromptStrategy.MAP_CASCADE
+#####
+Cherokee
+
+"confidence": 0.95
+}
+---
+#####
+{'answer': FieldInfo(annotation=Union[str, NoneType], required=False, default=None, description='Answer the following question with the provided document if possible (respond with only the answer, no preamble), otherwise respond with None type: What is the third-most-prevalent language in Oklahoma?')}
+#####
+Expecting value: line 1 column 1 (char 0)

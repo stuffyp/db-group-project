@@ -1,0 +1,13 @@
+openai/gpt-4.1-2025-04-14
+#####
+PromptStrategy.MAP
+#####
+The document mentions Robert Brookings as a benefactor of Washington University and as a member of a committee searching for land for the university. The university was originally located in downtown St. Louis and later moved to a site west of the city. The context does not explicitly state the city Robert Brookings was originally from.
+
+ANSWER:
+null
+---
+#####
+{'answer': FieldInfo(annotation=Union[str, NoneType], required=False, default=None, description='Answer the following question with the provided document if possible (respond with only the answer, no preamble), otherwise respond with None type: What city was Robert Brookings originally from?')}
+#####
+Expecting value: line 1 column 1 (char 0)

@@ -1,0 +1,30 @@
+openai/gpt-4.1-mini-2025-04-14
+#####
+PromptStrategy.MAP_CASCADE
+#####
+The parts related to "Parties" that should be reviewed by a lawyer are:
+
+- The identification of the parties: "Fox Mobile Entertainment, Inc. (\"Fox\"), as Administrator for Twentieth Century Fox Film Corporation (\"Trademark Licensor\") and Glu Mobile, Inc. f/k/a Sorrent, Inc. (\"Licensee\")".
+- The signature section: 
+  "Glu Mobile, Inc. f/k/a Sorrent, Inc. (\"Licensee\")  
+   Fox Mobile Entertainment, Inc. (\"Fox\")  
+   By: /s/ PAUL ZUZELO  
+   By: /s/ JAMIE SAMSON  
+   Jamie Samson  
+   Name: Paul Zuzelo  
+   Its: Senior Vice President  
+   Its: CAO  
+   Date: March 28, 2006  
+   Date: 3/28/06"
+
+These sections define the parties involved and their representatives who signed the contract, which are critical for legal review.
+
+{
+  "answer": "The identification of the parties: \"Fox Mobile Entertainment, Inc. (\\\"Fox\\\"), as Administrator for Twentieth Century Fox Film Corporation (\\\"Trademark Licensor\\\") and Glu Mobile, Inc. f/k/a Sorrent, Inc. (\\\"Licensee\\\")\". The signature section: \"Glu Mobile, Inc. f/k/a Sorrent, Inc. (\\\"Licensee\\\")\\nFox Mobile Entertainment, Inc. (\\\"Fox\\\")\\nBy: /s/ PAUL ZUZELO\\nBy: /s/ JAMIE SAMSON\\nJamie Samson\\nName: Paul Zuzelo\\nIts: Senior Vice President\\nIts: CAO\\nDate: March 28, 2006\\nDate: 3/28/06\"",
+  "confidence": 0.95
+}
+---
+#####
+{'answer': FieldInfo(annotation=Union[str, NoneType], required=False, default=None, description='Answer the following question with the provided document if possible (respond with only the answer, no preamble), otherwise respond with None type: Highlight the parts (if any) of this contract related to "Parties" that should be reviewed by a lawyer. Details: The two or more parties who signed the contract')}
+#####
+Invalid \escape: line 1 column 331 (char 330)

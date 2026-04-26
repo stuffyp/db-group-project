@@ -1,0 +1,12 @@
+openai/gpt-5.2-2025-12-11
+#####
+PromptStrategy.MAP
+#####
+- “WHEREAS, Beij SINA and SINA Leju enter into that certain **Domain Name License Agreement** dated May 8, 2008 (the ‘Original Agreement’)”
+- “WHEREAS, Beij SINA and SINA Leju desire to mutual terminate the **Original Agreement**…”
+- “no provision of the **Original Agreement** survive such termination” (confirming any prior license grant is fully terminated; the underlying license terms are not included here and should be reviewed in the Original Agreement)
+---
+#####
+{'answer': FieldInfo(annotation=Union[str, NoneType], required=False, default=None, description='Answer the following question with the provided document if possible (respond with only the answer, no preamble), otherwise respond with None type: Highlight the parts (if any) of this contract related to "License Grant" that should be reviewed by a lawyer. Details: Does the contract contain a license granted by one party to its counterparty?')}
+#####
+Expecting value: line 1 column 1 (char 0)

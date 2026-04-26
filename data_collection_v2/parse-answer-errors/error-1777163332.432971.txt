@@ -1,0 +1,13 @@
+openai/gpt-4.1-mini-2025-04-14
+#####
+PromptStrategy.MAP_CASCADE
+#####
+None
+
+"confidence": 0.95
+} 
+---
+#####
+{'answer': FieldInfo(annotation=Union[str, NoneType], required=False, default=None, description='Answer the following question with the provided document if possible (respond with only the answer, no preamble), otherwise respond with None type: Highlight the parts (if any) of this contract related to "Exclusivity" that should be reviewed by a lawyer. Details: Is there an exclusive dealing\xa0 commitment with the counterparty? This includes a commitment to procure all “requirements” from one party of certain technology, goods, or services or a prohibition on licensing or selling technology, goods or services to third parties, or a prohibition on\xa0 collaborating or working with other parties), whether during the contract or\xa0 after the contract ends (or both).')}
+#####
+Expecting value: line 1 column 1 (char 0)

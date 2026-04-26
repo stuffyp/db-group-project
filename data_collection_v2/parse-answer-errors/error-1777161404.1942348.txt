@@ -1,0 +1,25 @@
+openai/gpt-5.2-2025-12-11
+#####
+PromptStrategy.MAP
+#####
+Thi Amend is enter into effective October 1,1996 ("Amend Date") by and between NETGEAR, Inc. ("NETGEAR"), a whol own subsidiary of Bay Network, Inc., and Ingram Micro ("Distributor") act on behalf of itself and its affiliat.
+
+IN WIT WHEREOF, the parti have execut thi Amend to be effective as of the date first written above.
+
+NETGEAR:  NETGEAR, INC.  By: /s/ Lloyd Cainey  Name: /s/ Lloyd Cainey  Title: Exec VP Enterprise Busi Group  Date: 4/30/97  
+DISTRIBUTOR:  INGRAM MICRO  By: /s/ Michael Terrell  Name: Michael Terrell  Title: Vice President Purchas  Date: 2/21/97
+
+THI AMEND (the "Amend") is enter into thi 15th day of July 1998, by and between INGRAM MICRO INC. ("Ingram") and NETGEAR, INC. ("Vendor").
+
+The undersign has read thi Amend, agre hereto, and is an authoriz representative of its respective party.
+
+INGRAM MICRO INC. ... (address: 1600 East St. Andrew Place, Santa Ana, CA 92705)  
+NETGEAR, INC. ... (address: 4401 Great America Parkway, P.O. Box 58185, Santa Clara, CA 95052-8185)
+
+By: /S/ AC Mann  Name: AC Mann  Title: VP Purchas  
+By: /s/ PATRICK Lo  Name: PATRICK Lo  Title: V. P.
+---
+#####
+{'answer': FieldInfo(annotation=Union[str, NoneType], required=False, default=None, description='Answer the following question with the provided document if possible (respond with only the answer, no preamble), otherwise respond with None type: Highlight the parts (if any) of this contract related to "Parties" that should be reviewed by a lawyer. Details: The two or more parties who signed the contract')}
+#####
+Expecting value: line 1 column 1 (char 0)

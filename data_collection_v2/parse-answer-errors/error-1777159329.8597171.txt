@@ -1,0 +1,12 @@
+openai/gpt-4.1-2025-04-14
+#####
+PromptStrategy.MAP
+#####
+The document identifies the parties to the contract as "Fox Mobile Entertain, Inc. (\"Fox\"), as Administrator for Twentieth Century Fox Film Corporation, and Glu Mobile Inc. (\"Licensee\")". It also includes signature blocks for both parties, specifying the names and titles of the signatories: Albert A. Pimentel (EVP and CFO) for Glu Mobile Inc., and Jamie Samson (Senior Vice President) for Fox Mobile Entertain, Inc. These sections related to the identification of the parties and their representatives should be reviewed by a lawyer to ensure proper authority, correct legal names, and clarity regarding the relationship between Fox Mobile Entertain, Inc. and Twentieth Century Fox Film Corporation.
+ANSWER:
+"Reference is hereby made to that certain ful execut Wireles Content License Agree Number 12965 dat as of December 16, 2004, as amend November 11, 2005 and March 27, 2006 (the \"Agree\"), between Fox Mobile Entertain, Inc. (\"Fox\"), as Administrator for Twentieth Century Fox Film Corporation, and Glu Mobile Inc. (\"Licensee\").\n\nBy sign in the plac indicat below, the parti hereto accept and agree to all of the term and condition hereof.                   Glu Mobile Inc. (\"Licensee\")       Fox Mobile Entertain, Inc. (\"Fox\")\n\nBy:   /s/ Albert A. Pimentel     By:   /s/ Jamie Samson\n\n                  Name:   Albert A. Pimentel       Name:   Jamie Samson Its:   EVP and CFO       Its:   Senior Vice President                   Date:         Date:"
+---
+#####
+{'answer': FieldInfo(annotation=Union[str, NoneType], required=False, default=None, description='Answer the following question with the provided document if possible (respond with only the answer, no preamble), otherwise respond with None type: Highlight the parts (if any) of this contract related to "Parties" that should be reviewed by a lawyer. Details: The two or more parties who signed the contract')}
+#####
+Expecting value: line 1 column 1 (char 0)

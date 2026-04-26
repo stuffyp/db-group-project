@@ -1,0 +1,13 @@
+openai/gpt-4.1-2025-04-14
+#####
+PromptStrategy.MAP
+#####
+The question asks what technology arrived in Europe in 1800 BC. According to the document, "The first known smelt of iron began in Anatolia, around 1800 BC." It then states, "By 800 BC, iron-mak technology had spread to Europe," which means iron-making technology arrived in Europe by 800 BC, not 1800 BC. The document does not mention any technology arriving in Europe in 1800 BC.
+
+ANSWER:
+null
+---
+#####
+{'answer': FieldInfo(annotation=Union[str, NoneType], required=False, default=None, description='Answer the following question with the provided document if possible (respond with only the answer, no preamble), otherwise respond with None type: What technology arrived in Europe in 1800 BC')}
+#####
+Expecting value: line 1 column 1 (char 0)

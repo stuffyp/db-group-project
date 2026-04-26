@@ -1,0 +1,13 @@
+openai/gpt-4.1-2025-04-14
+#####
+PromptStrategy.MAP
+#####
+The question asks for the decade in which the Manual School was established. The text mentions that by the 1890s, there was a dramatic expansion of the Manual School, implying that it was already established before the 1890s. However, the text does not provide a specific decade or year of establishment for the Manual School. Therefore, the answer cannot be determined from the provided document.
+
+ANSWER:
+null
+---
+#####
+{'answer': FieldInfo(annotation=Union[str, NoneType], required=False, default=None, description='Answer the following question with the provided document if possible (respond with only the answer, no preamble), otherwise respond with None type: In what decade was the Manual School established?')}
+#####
+Expecting value: line 1 column 1 (char 0)

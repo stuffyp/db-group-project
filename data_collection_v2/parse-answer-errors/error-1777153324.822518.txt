@@ -1,0 +1,12 @@
+openai/gpt-4.1-2025-04-14
+#####
+PromptStrategy.MAP
+#####
+The document identifies the parties to the contract as "Stremick's Heritage Foods, LLC" (referred to as "Heritage") and "Premier Nutrition Corporation" (referred to as "Premier"). It also refers to them collectively as the "Parties." The document further specifies that the amendment is entered into by and between these two entities and is signed by their respective Presidents, Darcy Davenport (Premier Nutrition Corporation) and Sam Stremick (Stremick's Heritage Foods, LLC). These sections related to the identification and authority of the parties should be reviewed by a lawyer to ensure proper representation and binding authority.
+
+ANSWER:
+"The following parts related to 'Parties' should be reviewed by a lawyer:\n\n- 'entered into by and between Stremick's Heritage Foods, LLC (\"Heritage\") Premier Nutrition Corporation (\"Premier\")...'\n- 'Heritage and Premier are each referred to herein as a \"Party\" and collectively as the \"Parties.\"'\n- 'IN WITNESS WHEREOF, the Parties have caused this Amendment to be signed by their respective duly authorized representatives as of the Amendment Effective Date. Premier Nutrition Corporation Stremick's Heritage Foods, LLC.\n\nBy: /s/ Darcy Davenport By: /s/ Sam Stremick Name: Darcy Davenport Name: Sam Stremick Title: President Title: President'"
+#####
+{'answer': FieldInfo(annotation=Union[str, NoneType], required=False, default=None, description='Answer the following question with the provided document if possible (respond with only the answer, no preamble), otherwise respond with None type: Highlight the parts (if any) of this contract related to "Parties" that should be reviewed by a lawyer. Details: The two or more parties who signed the contract')}
+#####
+Expecting value: line 1 column 1 (char 0)

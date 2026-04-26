@@ -1,0 +1,12 @@
+openai/gpt-5-2025-08-07
+#####
+PromptStrategy.MAP
+#####
+{
+  "answer": "- \"THI MUTUAL TERMINATION AGREE (\"Termination Agree\") is made and enter into thi day of , 2009, by and between Beij SINA Internet Information Service Co. (\"Beij SINA\") and Shanghai SINA Leju Information Technology Co. Ltd. (\"SINA Leju\").\"\n- \"IN WIT WHEREOF, the undersign have execut thi Termination Agree as of the date first set forth above.\\n\\n  Beij SINA Internet Information Service Co., Ltd.\\n\\n  By: ... Name: ... Title: ...\\n\\n  Shanghai SINA Leju Information Technology Co. Ltd.\\n\\n  By: ... Name: ... Title: ...\"\n- \"Thi Termination Agree shall be bind upon and inure to the benefit of the parti hereto and their respective successor and assign.\""
+}
+---
+#####
+{'answer': FieldInfo(annotation=Union[str, NoneType], required=False, default=None, description='Answer the following question with the provided document if possible (respond with only the answer, no preamble), otherwise respond with None type: Highlight the parts (if any) of this contract related to "Parties" that should be reviewed by a lawyer. Details: The two or more parties who signed the contract')}
+#####
+Invalid \escape: line 1 column 368 (char 367)

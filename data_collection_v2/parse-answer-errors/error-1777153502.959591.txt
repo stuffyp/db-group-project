@@ -1,0 +1,13 @@
+openai/gpt-4.1-2025-04-14
+#####
+PromptStrategy.MAP
+#####
+The question asks what the Romans stopped using green for in the 2nd century AD. The document describes the use of green by the Romans, mentioning that by the Second Century AD, they were using green in paintings, mosaics, and glass, and had many words for green. There is no mention in the text of the Romans stopping the use of green for any particular purpose in the 2nd century AD.
+
+ANSWER:
+None
+---
+#####
+{'answer': FieldInfo(annotation=Union[str, NoneType], required=False, default=None, description='Answer the following question with the provided document if possible (respond with only the answer, no preamble), otherwise respond with None type: What did the Romans stop using green for in 2nd century AD?')}
+#####
+Expecting value: line 1 column 1 (char 0)

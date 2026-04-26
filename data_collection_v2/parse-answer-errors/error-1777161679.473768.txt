@@ -1,0 +1,14 @@
+openai/gpt-5.2-2025-12-11
+#####
+PromptStrategy.MAP
+#####
+Reference is hereby made to that certain full executed Wireless Content License Agreement Number 12965 dated as of December 16, 2004, as amended November 11, 2005, (“Agree”), **between Fox Mobile Entertainment, Inc. (“Fox”), as Administrator for Twentieth Century Fox Film Corporation (“Trademark Licensor”) and Glu Mobile, Inc. f/k/a Sorrent, Inc. (“Licensee”)**.
+
+**Signature block (parties and signatories):**  
+**Glu Mobile, Inc. f/k/a Sorrent, Inc. (“Licensee”)** … By: /s/ PAUL ZUZELO … Name: Paul Zuzelo … Its: Senior Vice President … Date: March 28, 2006  
+**Fox Mobile Entertainment, Inc. (“Fox”)** … By: /s/ JAMIE SAMSON … Name: Jamie Samson … Its: CAO … Date: 3/28/06
+---
+#####
+{'answer': FieldInfo(annotation=Union[str, NoneType], required=False, default=None, description='Answer the following question with the provided document if possible (respond with only the answer, no preamble), otherwise respond with None type: Highlight the parts (if any) of this contract related to "Parties" that should be reviewed by a lawyer. Details: The two or more parties who signed the contract')}
+#####
+Expecting value: line 1 column 1 (char 0)

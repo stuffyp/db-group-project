@@ -1,0 +1,12 @@
+openai/gpt-5.2-2025-12-11
+#####
+PromptStrategy.MAP
+#####
+"Each party to the agreement expressly authorizes each other party to file on its behalf any and all amendments to such statement."  
+"…the undersigned agree to the joint filing on behalf of each of them of a statement on Schedule 13G (including amendments thereto)…"  
+"…further agree that this agreement be included as an exhibit to such filing."
+---
+#####
+{'answer': FieldInfo(annotation=Union[str, NoneType], required=False, default=None, description='Answer the following question with the provided document if possible (respond with only the answer, no preamble), otherwise respond with None type: Highlight the parts (if any) of this contract related to "License Grant" that should be reviewed by a lawyer. Details: Does the contract contain a license granted by one party to its counterparty?')}
+#####
+Extra data: line 1 column 135 (char 134)

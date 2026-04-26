@@ -17,6 +17,7 @@ OUTPUT
 """
 
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -29,19 +30,19 @@ DATA_DIR = ROOT / "data"
 
 LENGTH_BUCKETS = [
     (0,      5_000),
-    (5_000,  15_000),
-    (15_000, 30_000),
-    (30_000, 80_000),
-    (80_000, float("inf")),
+    # (5_000,  15_000),
+    # (15_000, 30_000),
+    # (30_000, 80_000),
+    # (80_000, float("inf")),
 ]
 
 # ── CONFIGURATION ──────────────────────────────────────────────────────────────
 
 # Datasets to sample from. Options: "cuad", "squad"
-DATASETS = ["cuad"]
+DATASETS = ["cuad", "squad"]
 
 # ── CUAD settings ──
-CUAD_SPLIT = "test"          # "test" or "train"
+CUAD_SPLIT = "train"          # "test" or "train"
 CUAD_CATEGORIES = [          # Set to None to include all 41 categories
     "Document Name",
     "Parties",
@@ -54,12 +55,12 @@ CUAD_CATEGORIES = [          # Set to None to include all 41 categories
     "Uncapped Liability",
     "Third Party Beneficiary",
 ]
-NUM_CONTRACTS_PER_BUCKET = 10   # contracts sampled per length bucket (5 buckets → 50 total)
+NUM_CONTRACTS_PER_BUCKET = 15   # contracts sampled per length bucket (5 buckets → 50 total)
 SEED = 42
 
 # ── SQuAD settings ──
-SQUAD_SPLIT = "test"            # "test" or "train"
-NUM_SQUAD_PARAGRAPHS = 100      # number of paragraphs to sample
+SQUAD_SPLIT = "train"            # "test" or "train"
+NUM_SQUAD_PARAGRAPHS = 20      # number of paragraphs to sample
 
 # Output file (created automatically)
 OUTPUT_FILE = Path(__file__).parent / "entries.json"
@@ -68,8 +69,13 @@ OUTPUT_FILE = Path(__file__).parent / "entries.json"
 # ── DATA LOADING ───────────────────────────────────────────────────────────────
 
 def _extract_cuad_category(qas_id: str) -> str:
-    """Extract category name from a CUAD qas_id (format: '<contract>__<Category Name>')."""
-    return qas_id.rsplit("__", 1)[-1]
+    """Extract category name from a CUAD qas_id.
+
+    Test split format: '<contract>__<Category Name>'
+    Train split format: '<contract>__<Category Name>_<index>'  (e.g. '..__Parties_0')
+    """
+    tail = qas_id.rsplit("__", 1)[-1]
+    return re.sub(r"_\d+$", "", tail)
 
 
 def _stratified_sample(contracts: list[dict], buckets: list[tuple], n_per_bucket: int, seed: int) -> list[dict]:

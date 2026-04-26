@@ -1,0 +1,18 @@
+openai/gpt-5.2-2025-12-11
+#####
+PromptStrategy.MAP
+#####
+"FORM OF SUB-RESELLER AGREE" / "Thi Form of Sub-Reseller Agree (thi \"Sub-Reseller Agree\") is made and enter in by and between salesforce.com, inc. ... and the Reseller nam above and amend that certain Reseller Agree between Salesforce and Reseller dat as of August 1, 2015, as previous amend (the \"Agree\"). Thi Sub-Reseller Agree is effective as of the later of the dat beneath the Parties' signatur below (\"Sub-Reseller Effective Date\") ..."
+
+"Sub-Reseller Agree Term & Condition"
+
+"2. Effect of Sub-Reseller Agree. Subject to the above modification, the Agree remain in full force and effect."
+
+"3. Entire Agree. The term and condition herein contain constitute the entire agree between the Parti with respect to the subject matter of thi Sub-Reseller Agree ..."
+
+"4. Counterpart. Thi Sub-Reseller Agree may be execut in one or more counterpart ..."  
+---
+#####
+{'answer': FieldInfo(annotation=Union[str, NoneType], required=False, default=None, description='Answer the following question with the provided document if possible (respond with only the answer, no preamble), otherwise respond with None type: Highlight the parts (if any) of this contract related to "Document Name" that should be reviewed by a lawyer. Details: The name of the contract')}
+#####
+Extra data: line 1 column 30 (char 29)

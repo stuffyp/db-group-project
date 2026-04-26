@@ -1,0 +1,16 @@
+openai/gpt-5.2-2025-12-11
+#####
+PromptStrategy.MAP
+#####
+Fox may involve or pay “such other party as Fox may designate in writ[ing]” for royalties:
+- “Licensee shall pay to Fox, **or such other party as Fox may designate in writ**, a royalty…”
+
+Mentions third parties designated by Fox receiving/collecting revenue, and Licensee waiving claims against that revenue:
+- “Licensee shall not be entitl to receive a share of any revenu and shall have no claim to any revenu earn and collect by Fox, **or a third-party Fox designat**, for the IA2 Audio and Video Wireles Product…”
+
+These sections should be reviewed to confirm whether any Fox-designated third party is intended to have enforceable rights under the agreement (i.e., third-party beneficiary status) or is merely a payee/agent.  
+---
+#####
+{'answer': FieldInfo(annotation=Union[str, NoneType], required=False, default=None, description='Answer the following question with the provided document if possible (respond with only the answer, no preamble), otherwise respond with None type: Highlight the parts (if any) of this contract related to "Third Party Beneficiary" that should be reviewed by a lawyer. Details: Is there a non-contracting party who is a beneficiary to some or all of the clauses in the contract and therefore can enforce its rights against a contracting party?')}
+#####
+Expecting value: line 1 column 1 (char 0)

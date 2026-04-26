@@ -1,0 +1,13 @@
+openai/gpt-4.1-2025-04-14
+#####
+PromptStrategy.MAP
+#####
+The question asks for the first United Kingdom team to reach the Champions League final. The provided text states that in the 2005–06 season, Arsenal became the first club from London to reach the final, but it does not say they were the first UK team overall. The text does not mention other UK teams' achievements in the Champions League final prior to Arsenal. Therefore, the document does not provide enough information to answer the question directly.
+
+ANSWER:
+None
+---
+#####
+{'answer': FieldInfo(annotation=Union[str, NoneType], required=False, default=None, description='Answer the following question with the provided document if possible (respond with only the answer, no preamble), otherwise respond with None type: What was the first United Kingdom team to reach the Champion League final?')}
+#####
+Expecting value: line 1 column 1 (char 0)

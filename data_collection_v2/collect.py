@@ -23,6 +23,7 @@ import json
 import sys
 import traceback
 from pathlib import Path
+from typing import Callable
 
 ROOT = Path(__file__).parent.parent
 sys.path.insert(0, str(ROOT / "src"))
@@ -41,10 +42,16 @@ from models import DocumentInput, make_convert_output_schema, make_filter
 MODEL_REGISTRY: dict[str, Model] = {
     "gpt-4o":       Model.GPT_4o,
     "gpt-4o-mini":  Model.GPT_4o_MINI,
-    "gpt-4.1":      Model.GPT_4_1,
+    "gpt-4.1":      Model.GPT_4_1, #
     "gpt-4.1-mini": Model.GPT_4_1_MINI,
     "gpt-4.1-nano": Model.GPT_4_1_NANO,
+    "gpt-5": Model.GPT_5, #
+    "gpt-5.2": Model.GPT_5_2, #
 }
+
+CASCADE_SMALL_MODEL = Model.GPT_4_1_MINI
+
+CASCADE_OP_TYPES = (CascadeConvertBonded, CascadeFilter)
 from quality import score_convert, score_filter
 
 # ── DEFAULTS ───────────────────────────────────────────────────────────────────
@@ -157,10 +164,14 @@ def run_filter(entry: dict, model_name: str) -> list[dict]:
         rows.append(row)
     return rows
 
-def make_run_convert(op_type: type) -> function[[dict, str], list[dict]]:
+def make_run_convert(op_type: type) -> Callable[[dict, str], list[dict]]:
     def run_convert(entry: dict, model_name: str) -> list[dict]:
         model = MODEL_REGISTRY[model_name]
         output_schema = make_convert_output_schema(entry["question"])
+
+        extra_kwargs = {}
+        if op_type in CASCADE_OP_TYPES:
+            extra_kwargs["small_model"] = CASCADE_SMALL_MODEL
 
         op = op_type(
             input_schema=DocumentInput,
@@ -168,6 +179,7 @@ def make_run_convert(op_type: type) -> function[[dict, str], list[dict]]:
             model=model,
             prompt_strategy=PromptStrategy.MAP,
             logical_op_id=f"convert_{entry['qas_id']}",
+            **extra_kwargs,
         )
 
         record = DataRecord(
@@ -189,10 +201,14 @@ def make_run_convert(op_type: type) -> function[[dict, str], list[dict]]:
         return rows
     return run_convert
 
-def make_run_filter(op_type: type) -> function[[dict, str], list[dict]]:
+def make_run_filter(op_type: type) -> Callable[[dict, str], list[dict]]:
     def run_filter(entry: dict, model_name: str) -> list[dict]:
         model = MODEL_REGISTRY[model_name]
         filter_obj = make_filter(entry["question"])
+
+        extra_kwargs = {}
+        if op_type in CASCADE_OP_TYPES:
+            extra_kwargs["small_model"] = CASCADE_SMALL_MODEL
 
         op = op_type(
             input_schema=DocumentInput,
@@ -201,6 +217,7 @@ def make_run_filter(op_type: type) -> function[[dict, str], list[dict]]:
             model=model,
             prompt_strategy=PromptStrategy.FILTER,
             logical_op_id=f"filter_{entry['qas_id']}",
+            **extra_kwargs,
         )
 
         record = DataRecord(

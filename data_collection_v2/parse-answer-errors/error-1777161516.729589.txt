@@ -1,0 +1,15 @@
+openai/gpt-5.2-2025-12-11
+#####
+PromptStrategy.MAP
+#####
+Tribute Pharmaceutical Inc. (the “Corporation”)
+
+“...pursuant to an agency agree (the “Agency Agree”) dat as of May 22, 2015 between the Corporation and the agent nam therein, [ ] (the “Agent”) and [ ] (the “U.S. Affiliate”), the U.S. register broker-dealer affiliate of the Agent...”
+
+Signature block / party names left blank:
+“Dat thi day of , 2015. [INSERT NAME OF AGENT] [INSERT NAME OF U.S. AFFILIATE] By: By: Name: Name: Title: Title:”  
+---
+#####
+{'answer': FieldInfo(annotation=Union[str, NoneType], required=False, default=None, description='Answer the following question with the provided document if possible (respond with only the answer, no preamble), otherwise respond with None type: Highlight the parts (if any) of this contract related to "Parties" that should be reviewed by a lawyer. Details: The two or more parties who signed the contract')}
+#####
+Expecting value: line 1 column 1 (char 0)

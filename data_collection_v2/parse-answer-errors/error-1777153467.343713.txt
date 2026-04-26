@@ -1,0 +1,12 @@
+openai/gpt-4.1-2025-04-14
+#####
+PromptStrategy.MAP
+#####
+The question asks for the smallest museum in Somerset. The provided text lists several museums in Somerset but does not specify which one is the smallest. There is no information in the text about the size of any museum.
+ANSWER:
+None
+---
+#####
+{'answer': FieldInfo(annotation=Union[str, NoneType], required=False, default=None, description='Answer the following question with the provided document if possible (respond with only the answer, no preamble), otherwise respond with None type: What is the smallest museum in Somerset?')}
+#####
+Expecting value: line 1 column 1 (char 0)

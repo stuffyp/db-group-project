@@ -1,0 +1,16 @@
+openai/gpt-5.2-2025-12-11
+#####
+PromptStrategy.MAP
+#####
+AMEND NO. 2 (dated March 27, 2006) to the “Wireless Content License Agreement Number 12965” (dated December 16, 2004, as amended November 11, 2005) — the referenced underlying agreement (“Agree”) and this amendment should be reviewed together.
+
+Key contract-name/identification language to review:
+- “Reference is hereby made to that certain … Wireless Content License Agree[ment] Number 12965 dated as of December 16, 2004, as amended November 11, 2005, (“Agree”), between Fox Mobile Entertain[ment], Inc. … and Glu Mobile, Inc. … (“Licensee”).”
+- “The parti[es] agree to modify the Agree[ment] as follow[s]:”
+- “Except as herein express[ly] amend[ed] … by thi[s] Amend, the Agree[ment] in all other respect[s] is hereby ratifi[ed] and shall continue in full force and effect.”
+- Signature block confirming acceptance of “all of the term[s] and condition[s] hereof.”  
+---
+#####
+{'answer': FieldInfo(annotation=Union[str, NoneType], required=False, default=None, description='Answer the following question with the provided document if possible (respond with only the answer, no preamble), otherwise respond with None type: Highlight the parts (if any) of this contract related to "Document Name" that should be reviewed by a lawyer. Details: The name of the contract')}
+#####
+Expecting value: line 1 column 1 (char 0)
