@@ -96,10 +96,23 @@ def run_audit(
 
     expected_perf = metrics_to_performance_df(metrics)
     comparable_cols = ["target", "model", "split", "primary_metric", "artifact", "is_best_for_target"]
-    expected_key = expected_perf[comparable_cols].astype(str).sort_values(comparable_cols).reset_index(drop=True)
-    actual_key = performance_df[comparable_cols].astype(str).sort_values(comparable_cols).reset_index(drop=True)
-    reports_match = expected_key.equals(actual_key)
-    checks.append(AuditCheck("performance_csv_matches_metrics", reports_match, f"rows={len(performance_df)}"))
+    key_cols = ["target", "model", "split"]
+    expected_key = expected_perf[comparable_cols].sort_values(key_cols).reset_index(drop=True)
+    actual_key = performance_df[comparable_cols].sort_values(key_cols).reset_index(drop=True)
+    non_metric_cols = [col for col in comparable_cols if col != "primary_metric"]
+    non_metric_match = expected_key[non_metric_cols].astype(str).equals(actual_key[non_metric_cols].astype(str))
+    primary_metric_delta = (
+        pd.to_numeric(expected_key["primary_metric"], errors="coerce")
+        - pd.to_numeric(actual_key["primary_metric"], errors="coerce")
+    ).abs().max()
+    reports_match = bool(non_metric_match and primary_metric_delta <= 1e-12)
+    checks.append(
+        AuditCheck(
+            "performance_csv_matches_metrics",
+            reports_match,
+            f"rows={len(performance_df)}, max_primary_metric_delta={primary_metric_delta:.3g}",
+        )
+    )
 
     missing_card_targets = [target for target in metrics.get("targets", {}) if f"### {target}" not in model_cards]
     checks.append(AuditCheck("model_cards_cover_targets", not missing_card_targets, f"missing_targets={missing_card_targets}"))
@@ -154,4 +167,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-

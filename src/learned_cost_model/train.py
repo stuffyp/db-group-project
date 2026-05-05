@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import sys
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -84,6 +85,9 @@ LEAKAGE_COLUMNS = {
 
 ALL_MODEL_NAMES = {"op_model_mean", "ridge", "sklearn_hist", "lightgbm", "xgboost"}
 
+if __name__ == "__main__" and __spec__ is not None:
+    sys.modules[__spec__.name] = sys.modules[__name__]
+
 
 def _require_sklearn() -> dict[str, Any]:
     try:
@@ -157,6 +161,10 @@ class GroupMeanClassifier(GroupMeanRegressor):
 
     def predict(self, x: pd.DataFrame) -> np.ndarray:
         return (GroupMeanRegressor.predict(self, x) >= 0.5).astype(int)
+
+
+GroupMeanRegressor.__module__ = "learned_cost_model.train"
+GroupMeanClassifier.__module__ = "learned_cost_model.train"
 
 
 def build_feature_columns(df: pd.DataFrame) -> tuple[list[str], list[str]]:
