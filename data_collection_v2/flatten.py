@@ -7,7 +7,7 @@ and concatenates them into a CSV with one row per (record, physical_op, model).
 USAGE
 -----
     python flatten.py
-    python flatten.py --runs-dir runs/ --output training_data.csv
+    python flatten.py --runs-dir artifacts/learned_cost_model/raw/runs/ --output artifacts/learned_cost_model/raw/training_data.csv
 """
 
 import argparse
@@ -16,8 +16,10 @@ from pathlib import Path
 
 import pandas as pd
 
-DEFAULT_RUNS_DIR = Path(__file__).parent / "runs"
-DEFAULT_OUTPUT   = Path(__file__).parent / "training_data.csv"
+ROOT = Path(__file__).parent.parent
+ARTIFACT_ROOT = ROOT / "artifacts" / "learned_cost_model"
+DEFAULT_RUNS_DIR = ARTIFACT_ROOT / "raw" / "runs"
+DEFAULT_OUTPUT   = ARTIFACT_ROOT / "raw" / "training_data.csv"
 
 # Ordered list of output columns. Matches Section 2 of the plan.
 COLUMNS = [

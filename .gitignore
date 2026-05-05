@@ -63,6 +63,21 @@ abacus-research/cuad-data/*
 abacus-research/opt-profiling-data/*
 abacus-research/parse-answer-errors/*
 
+# learned cost model generated artifacts
+artifacts/learned_cost_model/raw/**
+artifacts/learned_cost_model/processed/**
+artifacts/learned_cost_model/models/**
+artifacts/learned_cost_model/reports/**
+!artifacts/learned_cost_model/raw/.gitkeep
+!artifacts/learned_cost_model/processed/.gitkeep
+!artifacts/learned_cost_model/models/.gitkeep
+!artifacts/learned_cost_model/reports/.gitkeep
+data_collection_v2/entries.json
+data_collection_v2/training_data.csv
+data_collection_v2/runs/
+data_collection_v2/outputs/
+data_collection_v2/parse-answer-errors/
+
 # stats
 scripts/litellm_stats/
 scripts/provider_stats/

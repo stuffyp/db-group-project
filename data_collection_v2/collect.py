@@ -12,7 +12,7 @@ USAGE
 
 OUTPUT
 ------
-  {output_dir}/{physical_op_type}__{model_name}.jsonl
+  artifacts/learned_cost_model/raw/runs/{physical_op_type}__{model_name}.jsonl
   One JSON object per line; each line is one RecordOpStats + metadata + quality.
   Files are append-only; already-processed (qas_id, document) pairs are
   skipped on re-run.
@@ -27,6 +27,7 @@ from typing import Callable
 
 ROOT = Path(__file__).parent.parent
 sys.path.insert(0, str(ROOT / "src"))
+ARTIFACT_ROOT = ROOT / "artifacts" / "learned_cost_model"
 
 from palimpzest.constants import PromptStrategy
 from palimpzest.core.elements.records import DataRecord
@@ -56,10 +57,10 @@ from quality import score_convert, score_filter
 
 # ── DEFAULTS ───────────────────────────────────────────────────────────────────
 
-DEFAULT_ENTRIES_FILE  = Path(__file__).parent / "entries.json"
+DEFAULT_ENTRIES_FILE  = ARTIFACT_ROOT / "raw" / "entries.json"
 DEFAULT_PHYSICAL_OPS  = ["LLMConvertBonded", "LLMFilter"]
 DEFAULT_MODELS        = ["gpt-4o-mini", "gpt-4.1-nano"]
-DEFAULT_OUTPUT_DIR    = Path(__file__).parent / "runs"
+DEFAULT_OUTPUT_DIR    = ARTIFACT_ROOT / "raw" / "runs"
 
 
 # ── OUTPUT HELPERS ─────────────────────────────────────────────────────────────

@@ -12,9 +12,9 @@ Collects LLM operator execution statistics (tokens, cost, latency, quality) from
 ## Workflow
 
 ```
-python sample.py      # Step 1: sample entries → entries.json
-python collect.py     # Step 2: run operators → runs/*.jsonl
-python flatten.py     # Step 3: flatten to CSV → training_data.csv
+python sample.py      # Step 1: sample entries → artifacts/learned_cost_model/raw/entries.json
+python collect.py     # Step 2: run operators → artifacts/learned_cost_model/raw/runs/*.jsonl
+python flatten.py     # Step 3: flatten to CSV → artifacts/learned_cost_model/raw/training_data.csv
 ```
 
 ---
@@ -37,7 +37,7 @@ Loads CUAD and/or SQuAD, applies stratified sampling, and writes `entries.json`.
 
 ```bash
 python sample.py
-# → entries.json  (inspect before running collect.py)
+# → artifacts/learned_cost_model/raw/entries.json  (inspect before running collect.py)
 ```
 
 ---
@@ -46,7 +46,7 @@ python sample.py
 
 Reads `entries.json` and runs LLM operators for each `(entry, operator, model)` combination. Quality is scored inline immediately after each LLM response. Output is append-only — re-running skips already-processed entries.
 
-**Available models:** `gpt-4o`, `gpt-4o-mini`, `gpt-4.1`, `gpt-4.1-mini`, `gpt-4.1-nano`
+**Available models:** `gpt-4o`, `gpt-4o-mini`, `gpt-4.1`, `gpt-4.1-mini`, `gpt-4.1-nano`, `gpt-5`, `gpt-5.2`
 
 **CLI:**
 ```bash
@@ -58,13 +58,13 @@ python collect.py --models gpt-4o-mini --ops LLMConvertBonded
 
 # All options
 python collect.py \
-  --entries entries.json \
+  --entries artifacts/learned_cost_model/raw/entries.json \
   --ops LLMConvertBonded LLMFilter \
   --models gpt-4o-mini gpt-4.1-nano \
-  --output-dir runs/
+  --output-dir artifacts/learned_cost_model/raw/runs/
 ```
 
-Output: `runs/{operator}__{model}.jsonl` — one JSON object per line.
+Output: `artifacts/learned_cost_model/raw/runs/{operator}__{model}.jsonl` — one JSON object per line.
 
 ---
 
@@ -77,7 +77,9 @@ Reads all `*.jsonl` files in the runs directory and produces a single CSV.
 python flatten.py
 
 # Custom paths
-python flatten.py --runs-dir runs/ --output training_data.csv
+python flatten.py \
+  --runs-dir artifacts/learned_cost_model/raw/runs/ \
+  --output artifacts/learned_cost_model/raw/training_data.csv
 ```
 
 ---
@@ -108,6 +110,14 @@ The feature engineer can join on `(document, title, qas_id)` to pull source text
 
 ---
 
+## Learned cost-model training
+
+This directory now stops at collection and flattening. The project-owned
+training, reporting, audit, and optimizer benchmark code lives in
+`src/learned_cost_model`.
+
+---
+
 ## Quality scoring
 
 Quality is computed inline during collection — no post-processing step needed.
@@ -126,10 +136,12 @@ data_collection_v2/
     flatten.py          # Step 3: flatten JSONL → CSV
     models.py           # Pydantic schemas and operator factory functions
     quality.py          # Pure scoring functions (imported by collect.py)
+    test/               # Tests and test data
+
+artifacts/learned_cost_model/raw/
     entries.json        # Produced by sample.py (gitignored)
     runs/               # Produced by collect.py (gitignored)
     training_data.csv   # Produced by flatten.py (gitignored)
-    test/               # Tests and test data
 ```
 
 ---

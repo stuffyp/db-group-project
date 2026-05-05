@@ -12,7 +12,7 @@ categories, and sampling parameters to use. No CLI.
 
 OUTPUT
 ------
-  data_collection_v2/entries.json
+  artifacts/learned_cost_model/raw/entries.json
   A JSON array of entry dicts, one per (document, title, qas_id).
 """
 
@@ -27,6 +27,7 @@ ROOT = Path(__file__).parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
 DATA_DIR = ROOT / "data"
+ARTIFACT_ROOT = ROOT / "artifacts" / "learned_cost_model"
 
 LENGTH_BUCKETS = [
     (0,      5_000),
@@ -63,7 +64,7 @@ SQUAD_SPLIT = "train"            # "test" or "train"
 NUM_SQUAD_PARAGRAPHS = 20      # number of paragraphs to sample
 
 # Output file (created automatically)
-OUTPUT_FILE = Path(__file__).parent / "entries.json"
+OUTPUT_FILE = ARTIFACT_ROOT / "raw" / "entries.json"
 
 
 # ── DATA LOADING ───────────────────────────────────────────────────────────────
@@ -192,6 +193,7 @@ def main() -> None:
 
     print(f"\nTotal entries: {len(entries)}")
 
+    OUTPUT_FILE.parent.mkdir(parents=True, exist_ok=True)
     with open(OUTPUT_FILE, "w") as f:
         json.dump(entries, f, indent=2)
     print(f"Wrote {len(entries)} entries → {OUTPUT_FILE}")
