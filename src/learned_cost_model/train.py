@@ -454,22 +454,26 @@ def train_all(
     reports_dir: Path = REPORT_DIR,
     training_data_path: Path = RAW_TRAINING_DATA,
     entries_path: Path = RAW_ENTRIES,
+    prep_report_path: Path | None = None,
     quick: bool = False,
     model_names: list[str] | None = None,
 ) -> dict[str, Any]:
     models_dir.mkdir(parents=True, exist_ok=True)
     reports_dir.mkdir(parents=True, exist_ok=True)
 
+    resolved_prep_report_path = prep_report_path or (
+        PREP_REPORT if clean_data_path == CLEAN_TRAINING_DATA else clean_data_path.with_name(PREP_REPORT.name)
+    )
     prep_report: dict[str, Any] = {}
     if not clean_data_path.exists():
         _, prep_report = prepare_clean_data(
             training_data_path=training_data_path,
             entries_path=entries_path,
             output_path=clean_data_path,
-            report_path=PREP_REPORT,
+            report_path=resolved_prep_report_path,
         )
-    elif PREP_REPORT.exists():
-        prep_report = json.loads(PREP_REPORT.read_text())
+    elif resolved_prep_report_path.exists():
+        prep_report = json.loads(resolved_prep_report_path.read_text())
 
     df = pd.read_csv(clean_data_path)
     requested = _resolve_requested_models(model_names)
@@ -505,6 +509,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--clean-data", type=Path, default=CLEAN_TRAINING_DATA)
     parser.add_argument("--training-data", type=Path, default=RAW_TRAINING_DATA)
     parser.add_argument("--entries", type=Path, default=RAW_ENTRIES)
+    parser.add_argument("--prep-report", type=Path, default=None)
     parser.add_argument("--models-dir", type=Path, default=MODEL_DIR)
     parser.add_argument("--reports-dir", type=Path, default=REPORT_DIR)
     parser.add_argument("--quick", action="store_true", help="Use fewer trees for smoke tests.")
@@ -520,6 +525,7 @@ def main() -> None:
         reports_dir=args.reports_dir,
         training_data_path=args.training_data,
         entries_path=args.entries,
+        prep_report_path=args.prep_report,
         quick=args.quick,
         model_names=args.models,
     )

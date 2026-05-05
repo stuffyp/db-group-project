@@ -162,7 +162,7 @@ class QueryProcessorFactory:
 
     @classmethod
     def _create_optimizer(cls, config: QueryProcessorConfig) -> Optimizer:
-        optimizer_kwargs = config.to_dict()
+        optimizer_kwargs = dict(config.__dict__)
         cost_model = optimizer_kwargs.pop("cost_model") or SampleBasedCostModel()
         return Optimizer(cost_model=cost_model, **optimizer_kwargs)
 

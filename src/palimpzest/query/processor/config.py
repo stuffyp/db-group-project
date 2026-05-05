@@ -14,9 +14,9 @@ class QueryProcessorConfig(BaseModel):
     model_config = ConfigDict(arbitrary_types_allowed=True)
 
     # execution and optimization flags
-    execution_strategy: str = Field(default="parallel")              # substituted with ExecutionStrategyType
-    sentinel_execution_strategy: str | None = Field(default="auto")  # substituted with SentinelExecutionStrategyType
-    optimizer_strategy: str = Field(default="pareto")                # substituted with OptimizationStrategyType
+    execution_strategy: Any = Field(default="parallel")
+    sentinel_execution_strategy: Any | None = Field(default="auto")
+    optimizer_strategy: Any = Field(default="pareto")
 
     # general execution flags
     policy: Policy = Field(default_factory=MaxQuality)
