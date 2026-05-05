@@ -192,9 +192,12 @@ class Optimizer:
         }
 
     def deepcopy_clean(self):
+        cost_model = self.cost_model
+        if isinstance(cost_model, SampleBasedCostModel):
+            cost_model = SampleBasedCostModel()
         optimizer = Optimizer(
             policy=self.policy,
-            cost_model=SampleBasedCostModel(),
+            cost_model=cost_model,
             verbose=self.verbose,
             available_models=self.available_models,
             join_parallelism=self.join_parallelism,

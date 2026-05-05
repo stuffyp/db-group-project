@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from typing import Any
+
 from pydantic import BaseModel, ConfigDict, Field
 
 from palimpzest.constants import Model
@@ -25,6 +27,7 @@ class QueryProcessorConfig(BaseModel):
     progress: bool = Field(default=True)
     available_models: list[Model | str] | None = Field(default=None)
     remove_models: list[Model] | None = Field(default=None)
+    cost_model: Any | None = Field(default=None)
     max_workers: int | None = Field(default=64)
     join_parallelism: int = Field(default=64)
     batch_size: int | None = Field(default=None)

@@ -162,7 +162,9 @@ class QueryProcessorFactory:
 
     @classmethod
     def _create_optimizer(cls, config: QueryProcessorConfig) -> Optimizer:
-        return Optimizer(cost_model=SampleBasedCostModel(), **config.to_dict())
+        optimizer_kwargs = config.to_dict()
+        cost_model = optimizer_kwargs.pop("cost_model") or SampleBasedCostModel()
+        return Optimizer(cost_model=cost_model, **optimizer_kwargs)
 
     @classmethod
     def _create_execution_strategy(cls, dataset: Dataset, config: QueryProcessorConfig) -> ExecutionStrategy:

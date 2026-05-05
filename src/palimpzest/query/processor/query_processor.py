@@ -117,6 +117,8 @@ class QueryProcessor:
 
         # if the user provides a validator, we perform optimization
         if self.validator is not None:
+            use_sample_cost_model = isinstance(self.optimizer.cost_model, SampleBasedCostModel)
+
             # create sentinel plan
             sentinel_plan = self._create_sentinel_plan(self.train_dataset)
 
@@ -135,9 +137,11 @@ class QueryProcessor:
             # (re-)initialize the optimizer
             self.optimizer = self.optimizer.deepcopy_clean()
 
-            # construct the CostModel with any sample execution data we've gathered
-            cost_model = SampleBasedCostModel(sentinel_plan_stats, self.verbose)
-            self.optimizer.update_cost_model(cost_model)
+            # Replace the default estimator with sample statistics. Custom
+            # cost models are preserved so external experiments can own costing.
+            if use_sample_cost_model:
+                cost_model = SampleBasedCostModel(sentinel_plan_stats, self.verbose)
+                self.optimizer.update_cost_model(cost_model)
 
         # execute plan(s) according to the optimization strategy
         records, plan_stats = self._execute_best_plan(self.dataset, self.optimizer)

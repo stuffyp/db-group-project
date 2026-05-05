@@ -9,4 +9,3 @@ __all__ = [
     "RAW_DIR",
     "REPORT_DIR",
 ]
-
