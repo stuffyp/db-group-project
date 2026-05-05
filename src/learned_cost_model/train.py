@@ -19,6 +19,7 @@ from learned_cost_model.paths import (
     METRICS_JSON,
     MODEL_CARDS_MD,
     MODEL_DIR,
+    MODEL_PERFORMANCE_CSV,
     PREP_REPORT,
     RAW_ENTRIES,
     RAW_TRAINING_DATA,
@@ -26,6 +27,7 @@ from learned_cost_model.paths import (
     repo_relative,
 )
 from learned_cost_model.prepare import prepare_clean_data
+from learned_cost_model.reporting import write_model_cards, write_model_performance_csv
 
 
 REGRESSION_TARGETS = {
@@ -438,25 +440,6 @@ def _aggregate_prior_row(group: pd.DataFrame) -> dict[str, float]:
     }
 
 
-def write_model_cards(metrics: dict[str, Any], output_path: Path) -> None:
-    lines = ["# Learned Cost Model Report", ""]
-    data = metrics.get("data", {})
-    lines.append("## Data")
-    for key in ["input_rows", "clean_rows", "stale_rows_dropped", "quality_mean_original", "quality_mean_correctness"]:
-        if key in data:
-            lines.append(f"- {key}: {data[key]}")
-    lines.append("")
-    lines.append("## Models")
-    for target, target_metrics in metrics.get("targets", {}).items():
-        lines.append(f"### {target}")
-        for model_name, model_info in target_metrics.get("models", {}).items():
-            test_metrics = model_info.get("metrics", {}).get("test", {})
-            rendered = ", ".join(f"{k}={v:.4g}" for k, v in test_metrics.items() if isinstance(v, (int, float)))
-            lines.append(f"- {model_name}: {rendered}")
-        lines.append("")
-    output_path.write_text("\n".join(lines))
-
-
 def _resolve_requested_models(model_names: list[str] | None) -> set[str]:
     requested = set(model_names or sorted(ALL_MODEL_NAMES))
     unknown = requested - ALL_MODEL_NAMES
@@ -512,7 +495,8 @@ def train_all(
 
     metrics_path = reports_dir / METRICS_JSON.name
     metrics_path.write_text(json.dumps(metrics, indent=2, sort_keys=True))
-    write_model_cards(metrics, reports_dir / MODEL_CARDS_MD.name)
+    performance_df = write_model_performance_csv(metrics, reports_dir / MODEL_PERFORMANCE_CSV.name)
+    write_model_cards(metrics, performance_df, reports_dir / MODEL_CARDS_MD.name)
     return metrics
 
 
@@ -544,4 +528,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-
